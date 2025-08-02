@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Wikimapia Proxy Demo</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Load Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    
+    <style>
+        #map { height: 100vh; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <!-- Load Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    
+    <script>
+        // Initialize the map
+        var map = L.map('map').setView([51.505, -0.09], 13);
+
+        // Add OpenStreetMap base layer
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Add Wikimapia layer using our proxy
+        var wikimapiaLayer = L.tileLayer('http://localhost:8000/tiles/{z}/{x}/{y}.png', {
+            attribution: 'Wikimapia',
+            maxZoom: 18
+        }).addTo(map);
+        
+        // Example of using the place API
+        function getPlaceInfo(placeId) {
+            fetch(`http://localhost:8000/api/place/${placeId}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Place info:', data);
+                    // You can process the place data here
+                })
+                .catch(error => console.error('Error:', error));
+        }
+        
+        // Example of using the search API
+        function searchPlaces(query) {
+            fetch(`http://localhost:8000/api/search?query=${encodeURIComponent(query)}`)
+                .then(response => response.json())
+                .then(data => {
+                    console.log('Search results:', data);
+                    // You can process the search results here
+                })
+                .catch(error => console.error('Error:', error));
+        }
+    </script>
+</body>
+</html>
