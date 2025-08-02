@@ -66,7 +66,7 @@ var wikimapiaLayer = L.tileLayer('http://localhost:8000/tiles/{z}/{x}/{y}.png', 
    ```bash
    docker-compose up --build
    ```
-4. Access the proxy at `http://localhost:8000`
+4. Access the proxy at `http://localhost:8115`
 
 ## API Endpoints
 

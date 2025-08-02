@@ -28,14 +28,14 @@
         }).addTo(map);
 
         // Add Wikimapia layer using our proxy
-        var wikimapiaLayer = L.tileLayer('http://localhost:8000/tiles/{z}/{x}/{y}.png', {
+        var wikimapiaLayer = L.tileLayer('http://localhost:8115/tiles/{z}/{x}/{y}.png', {
             attribution: 'Wikimapia',
             maxZoom: 18
         }).addTo(map);
         
         // Example of using the place API
         function getPlaceInfo(placeId) {
-            fetch(`http://localhost:8000/api/place/${placeId}`)
+            fetch(`http://localhost:8115/api/place/${placeId}`)
                 .then(response => response.json())
                 .then(data => {
                     console.log('Place info:', data);
@@ -46,7 +46,7 @@
         
         // Example of using the search API
         function searchPlaces(query) {
-            fetch(`http://localhost:8000/api/search?query=${encodeURIComponent(query)}`)
+            fetch(`http://localhost:8115/api/search?query=${encodeURIComponent(query)}`)
                 .then(response => response.json())
                 .then(data => {
                     console.log('Search results:', data);

@@ -8,7 +8,7 @@ import sys
 import time
 
 def test_proxy():
-    base_url = "http://localhost:8000"
+    base_url = "http://localhost:8115"
     
     print("Testing Wikimapia Proxy...")
     

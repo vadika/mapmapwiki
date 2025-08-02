@@ -29,4 +29,4 @@ fi
 echo "Building and starting containers..."
 docker-compose up --build
 
-echo "Wikimapia Proxy is now running at http://localhost:8000"
+echo "Wikimapia Proxy is now running at http://localhost:8115"

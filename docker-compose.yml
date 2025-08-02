@@ -2,7 +2,7 @@ services:
   wikimapia-proxy:
     build: .
     ports:
-      - "8000:8000"
+      - "8115:8000"
     env_file:
       - .env
     volumes:
